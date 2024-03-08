@@ -14,13 +14,11 @@ app.use(express.json())
 app.use('/api', router )
 
 if(process.env.NODE_ENV === "production") {
-    //server static content
-    //npm run bulid
     app.use(express.static(path.join("cli   ent/build")))
 
 }
 
-console.log(__dirname)
+
 
 app.get('/', (req, res) => {
     res.status(200).json({message: 'WORKING'})
