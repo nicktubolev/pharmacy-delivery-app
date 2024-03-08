@@ -17,7 +17,7 @@ const Shop = () => {
         fetchAllMedicines(storeId).then(data => setItems(data))
     }, [storeId]);
 
-    console.log(items) .
+    console.log(items)
     console.log(storeId)
     return (
         <div>
