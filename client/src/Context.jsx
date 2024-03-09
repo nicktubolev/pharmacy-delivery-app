@@ -7,7 +7,7 @@ const Context = () => {
 
     const [cartItems, setCartItems] = useState([])
     const [stores, setStores] = useState([])
-    const [storeId, setStoreId] = useState({})
+    const [storeId, setStoreId] = useState(1)
     const getDefaultCart = () => {
         let cart = {};
         for (let i = 1; i < data.length + 1; i++) {
