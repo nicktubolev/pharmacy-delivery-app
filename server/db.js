@@ -53,10 +53,29 @@
 //
 // module.exports = sequelize;
 
-const { Sequelize } = require('sequelize');
+// const { Sequelize } = require('sequelize');
+//
+// const sequelize = new Sequelize('postgresql://postgres:pwtPLtQbeoqggLJJbHMzpTjyZxjNaIXz@viaduct.proxy.rlwy.net:41377/railway', {
+//     dialect: 'postgres',
+// });
+//
+// module.exports = sequelize;
 
-const sequelize = new Sequelize('postgresql://postgres:pwtPLtQbeoqggLJJbHMzpTjyZxjNaIXz@viaduct.proxy.rlwy.net:41377/railway', {
-    dialect: 'postgres',
+
+const { Pool } = require('pg');
+
+// Database URL
+const DATABASE_URL = 'postgresql://postgres:pwtPLtQbeoqggLJJbHMzpTjyZxjNaIXz@viaduct.proxy.rlwy.net:41377/railway';
+
+// Create a connection pool
+const pool = new Pool({
+    connectionString: DATABASE_URL,
+    ssl: { rejectUnauthorized: false } // Add this line if you're connecting over SSL
 });
 
-module.exports = sequelize;
+// Handling errors
+pool.on('error', (err, client) => {
+    console.error('Error:', err);
+});
+
+module.exports = pool;
