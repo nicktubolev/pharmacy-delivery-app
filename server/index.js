@@ -13,20 +13,11 @@ app.use(cors())
 app.use(express.json())
 app.use('/api', router )
 
-if(process.env.NODE_ENV === "production") {
-    app.use(express.static(path.join("cli   ent/build")))
-
-}
-
-
 
 app.get('/', (req, res) => {
     res.status(200).json({message: 'WORKING'})
 } )
 
-app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "client/build/index.html"))
-})
 
 const start = async () => {
     try {
