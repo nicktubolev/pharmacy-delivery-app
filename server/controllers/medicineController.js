@@ -62,7 +62,7 @@ class MedicineController {
                 query = 'SELECT * FROM medicines';
             } else {
                 query = {
-                    text: 'SELECT * FROM medicines WHERE "medicines.storeid" = $1',
+                    text: 'SELECT * FROM medicines WHERE storeid = $1',
                     values: [storeId]
                 };
 
