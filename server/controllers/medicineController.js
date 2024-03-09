@@ -62,9 +62,10 @@ class MedicineController {
                 query = 'SELECT * FROM medicines';
             } else {
                 query = {
-                    text: 'SELECT * FROM medicines WHERE store_id = $1',
-                    values: [+storeId]
+                    text: 'SELECT * FROM medicines WHERE "medicines.storeid" = $1',
+                    values: [storeId]
                 };
+
                 console.log(storeId)
             }
             const result = await pool.query(query);
