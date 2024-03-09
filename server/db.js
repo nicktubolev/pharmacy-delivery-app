@@ -47,8 +47,16 @@
 // module.exports = sequelize;
 
 
+// const { Sequelize } = require('sequelize');
+//
+// const sequelize = new Sequelize("postgresql://postgres:pwtPLtQbeoqggLJJbHMzpTjyZxjNaIXz@viaduct.proxy.rlwy.net:41377/railway");
+//
+// module.exports = sequelize;
+
 const { Sequelize } = require('sequelize');
 
-const sequelize = new Sequelize("postgresql://postgres:pwtPLtQbeoqggLJJbHMzpTjyZxjNaIXz@viaduct.proxy.rlwy.net:41377/railway");
+const sequelize = new Sequelize(process.env.DATABASE_URL, {
+    dialect: 'postgres',
+});
 
 module.exports = sequelize;
